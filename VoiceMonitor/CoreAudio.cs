@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using static VoiceMonitor.TranslateExtension;
 
 namespace VoiceMonitor;
 
@@ -77,7 +78,7 @@ internal static class CoreAudio
             try
             {
                 return (value.Type == 31 ? Marshal.PtrToStringUni(value.Pointer) : null)
-                    ?? "Аудиоустройство";
+                    ?? Get("AudioDevice");
             }
             finally
             {

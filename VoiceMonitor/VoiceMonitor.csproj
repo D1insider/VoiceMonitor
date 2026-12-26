@@ -9,6 +9,7 @@
     <AssemblyName>VoiceMonitor</AssemblyName>
     <Product>Voice Monitor</Product>
     <ApplicationIcon>VoiceMonitor.ico</ApplicationIcon>
+    <NeutralLanguage>en</NeutralLanguage>
     <Version>1.2.1</Version>
   </PropertyGroup>
 </Project>

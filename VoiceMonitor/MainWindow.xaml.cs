@@ -6,6 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
+using static VoiceMonitor.TranslateExtension;
 
 namespace VoiceMonitor;
 
@@ -78,15 +79,15 @@ public partial class MainWindow : Window
             enumerator = CoreAudio.CreateEnumerator();
             var inputs = CoreAudio.ListDevices(enumerator, AudioFlow.Capture);
             var outputs = CoreAudio.ListDevices(enumerator, AudioFlow.Render);
-            PickDevices(InputPicker, inputs, preferences.InputId, "Микрофон Windows по умолчанию");
-            PickDevices(OutputPicker, outputs, preferences.OutputId, "Вывод Windows по умолчанию");
+            PickDevices(InputPicker, inputs, preferences.InputId, Get("DefaultMicrophone"));
+            PickDevices(OutputPicker, outputs, preferences.OutputId, Get("DefaultOutput"));
             devicesReady = inputs.Count > 0 && outputs.Count > 0;
             UpdateIdleStatus();
         }
         catch (Exception ex) when (ex is COMException or InvalidCastException)
         {
             devicesReady = false;
-            SetStatus("Не удалось получить аудиоустройства", AudioError(ex), ErrorBrush);
+            SetStatus(Get("DeviceEnumerationFailed"), AudioError(ex), ErrorBrush);
         }
         finally
         {
@@ -104,7 +105,7 @@ public partial class MainWindow : Window
         if (saved is null)
         {
             // A placeholder keeps the selection explicit and leaves the saved endpoint available for reconnection.
-            saved = new AudioDevice(UnavailableId, "Сохранённое устройство недоступно");
+            saved = new AudioDevice(UnavailableId, Get("SavedDeviceUnavailable"));
             choices.Insert(0, saved);
         }
 
@@ -140,12 +141,12 @@ public partial class MainWindow : Window
     {
         if (!devicesReady || !CanStart)
         {
-            SetStatus("Проверьте аудиоустройства", "Подключите микрофон и наушники либо выберите доступные устройства.",
+            SetStatus(Get("CheckAudioDevices"), Get("ConnectAudioDevices"),
                 ErrorBrush);
         }
         else
         {
-            SetStatus("Прослушивание выключено", "Для прослушивания используйте наушники.", IdleBrush);
+            SetStatus(Get("MonitoringOff"), Get("HeadphonesHint"), IdleBrush);
         }
     }
 
@@ -205,7 +206,7 @@ public partial class MainWindow : Window
         bool showSettings = SettingsPage.Visibility != Visibility.Visible;
         MonitorPage.Visibility = showSettings ? Visibility.Collapsed : Visibility.Visible;
         SettingsPage.Visibility = showSettings ? Visibility.Visible : Visibility.Collapsed;
-        SettingsButton.Content = showSettings ? "К аудио" : "Настройки";
+        SettingsButton.Content = showSettings ? Get("BackToAudio") : Get("Settings");
     }
 
     private async void ToggleMonitor(object sender, RoutedEventArgs e)
@@ -213,7 +214,7 @@ public partial class MainWindow : Window
         if (session is { } active)
         {
             MonitorButton.IsEnabled = false;
-            SetStatus("Остановка…", "", IdleBrush);
+            SetStatus(Get("Stopping"), "", IdleBrush);
             active.Stop();
         }
         else if (CanStart)
@@ -226,7 +227,7 @@ public partial class MainWindow : Window
     {
         MonitorButton.IsEnabled = false;
         InputPicker.IsEnabled = OutputPicker.IsEnabled = RefreshButton.IsEnabled = false;
-        SetStatus("Подключение устройств…", "", IdleBrush);
+        SetStatus(Get("ConnectingDevices"), "", IdleBrush);
 
         var active = new MonitorSession(preferences.InputId, preferences.OutputId, preferences.BufferMs,
             (float)VolumeSlider.Value / 100f, preferences.NoiseSuppression, preferences.SpeechOnly);
@@ -234,8 +235,8 @@ public partial class MainWindow : Window
         try
         {
             await active.Ready;
-            SetStatus("Прослушивание включено", "Звук микрофона направляется на выбранное устройство.", ActiveBrush);
-            MonitorButton.Content = "Остановить";
+            SetStatus(Get("MonitoringOn"), Get("MonitoringActiveHint"), ActiveBrush);
+            MonitorButton.Content = Get("StopMonitoring");
             MonitorButton.Background = MonitorButton.BorderBrush = StopBrush;
             MonitorButton.Foreground = StopText;
             MonitorButton.IsEnabled = true;
@@ -247,7 +248,7 @@ public partial class MainWindow : Window
             // Ready can fail before the audio thread has released both endpoints.
             try { await active.Completion; }
             catch { }
-            SetStatus("Прослушивание остановлено", AudioError(ex), ErrorBrush);
+            SetStatus(Get("MonitoringStopped"), AudioError(ex), ErrorBrush);
         }
         finally
         {
@@ -256,7 +257,7 @@ public partial class MainWindow : Window
             displayPeak = 0;
             InputLevel.Value = 0;
             InputPicker.IsEnabled = OutputPicker.IsEnabled = RefreshButton.IsEnabled = true;
-            MonitorButton.Content = "Начать прослушивание";
+            MonitorButton.Content = Get("StartMonitoring");
             MonitorButton.Background = MonitorButton.BorderBrush = StartBrush;
             MonitorButton.Foreground = StartText;
             MonitorButton.IsEnabled = CanStart;
@@ -273,16 +274,16 @@ public partial class MainWindow : Window
     private static string AudioError(Exception error) => unchecked((uint)error.HResult) switch
     {
         0x80070490 or 0x88890004 or 0x88890026 =>
-            "Устройство недоступно. Подключите его и обновите список.",
+            Get("DeviceUnavailable"),
         0x8889000A or 0x8889000E =>
-            "Устройство занято. Закройте приложение, которое использует его в монопольном режиме.",
+            Get("DeviceBusy"),
         0x80070005 =>
-            "Проверьте разрешение на доступ к микрофону для классических приложений в Windows.",
+            Get("MicrophoneAccessDenied"),
         0x88890008 =>
-            "Устройство не поддерживает нужный формат. Попробуйте выбрать другое устройство.",
+            Get("UnsupportedAudioFormat"),
         0x88890010 =>
-            "Служба Windows Audio недоступна.",
-        _ => $"Ошибка Windows Audio (0x{error.HResult:X8}). Проверьте подключения и обновите список."
+            Get("AudioServiceUnavailable"),
+        _ => string.Format(Get("WindowsAudioError"), error.HResult)
     };
 
     private void ScheduleSave()
@@ -302,12 +303,12 @@ public partial class MainWindow : Window
         {
             preferences.Save();
             settingsDirty = false;
-            SaveStatus.Text = "Настройки сохраняются автоматически.";
+            SaveStatus.Text = Get("SettingsSavedAutomatically");
             SaveStatus.Foreground = (Brush)FindResource("Muted");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            SaveStatus.Text = "Не удалось сохранить настройки. Проверьте доступ к папке профиля Windows.";
+            SaveStatus.Text = Get("SettingsSaveFailed");
             SaveStatus.Foreground = ErrorBrush;
         }
     }

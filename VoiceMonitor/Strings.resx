@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="MicrophoneMonitoring" xml:space="preserve">
+    <value>Microphone monitoring</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="BackToAudio" xml:space="preserve">
+    <value>Back to audio</value>
+  </data>
+  <data name="MonitoringOff" xml:space="preserve">
+    <value>Monitoring is off</value>
+  </data>
+  <data name="HeadphonesHint" xml:space="preserve">
+    <value>Use headphones while monitoring.</value>
+  </data>
+  <data name="StartMonitoring" xml:space="preserve">
+    <value>Start monitoring</value>
+  </data>
+  <data name="StopMonitoring" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="AudioDevices" xml:space="preserve">
+    <value>Audio devices</value>
+  </data>
+  <data name="RefreshDevices" xml:space="preserve">
+    <value>Refresh devices</value>
+  </data>
+  <data name="Microphone" xml:space="preserve">
+    <value>Microphone</value>
+  </data>
+  <data name="OutputDevice" xml:space="preserve">
+    <value>Output device</value>
+  </data>
+  <data name="MonitoringVolume" xml:space="preserve">
+    <value>Monitoring volume</value>
+  </data>
+  <data name="MicrophoneLevel" xml:space="preserve">
+    <value>Microphone level</value>
+  </data>
+  <data name="NoiseSuppression" xml:space="preserve">
+    <value>Noise suppression</value>
+  </data>
+  <data name="NoiseSuppressionHint" xml:space="preserve">
+    <value>Reduces background noise and keyboard clicks.</value>
+  </data>
+  <data name="SpeechOnly" xml:space="preserve">
+    <value>Speech only</value>
+  </data>
+  <data name="SpeechOnlyHint" xml:space="preserve">
+    <value>Mutes audio and resets the level meter when no speech is detected.</value>
+  </data>
+  <data name="Startup" xml:space="preserve">
+    <value>Startup</value>
+  </data>
+  <data name="AutoMonitor" xml:space="preserve">
+    <value>Start monitoring when the app opens</value>
+  </data>
+  <data name="PlaybackBuffer" xml:space="preserve">
+    <value>Playback buffer</value>
+  </data>
+  <data name="PlaybackBufferHint" xml:space="preserve">
+    <value>For the lowest latency, choose the smallest buffer. Increase it if the audio breaks up.</value>
+  </data>
+  <data name="MinimumBuffer" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="StandardBuffer" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="IncreasedBuffer" xml:space="preserve">
+    <value>Increased</value>
+  </data>
+  <data name="BufferAppliesNextStart" xml:space="preserve">
+    <value>Takes effect the next time you start monitoring.</value>
+  </data>
+  <data name="SettingsSavedAutomatically" xml:space="preserve">
+    <value>Settings are saved automatically.</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>Could not save settings. Check access to your Windows profile folder.</value>
+  </data>
+  <data name="DefaultMicrophone" xml:space="preserve">
+    <value>Windows default microphone</value>
+  </data>
+  <data name="DefaultOutput" xml:space="preserve">
+    <value>Windows default output</value>
+  </data>
+  <data name="DeviceEnumerationFailed" xml:space="preserve">
+    <value>Could not list audio devices</value>
+  </data>
+  <data name="SavedDeviceUnavailable" xml:space="preserve">
+    <value>Saved device is unavailable</value>
+  </data>
+  <data name="CheckAudioDevices" xml:space="preserve">
+    <value>Check your audio devices</value>
+  </data>
+  <data name="ConnectAudioDevices" xml:space="preserve">
+    <value>Connect a microphone and headphones or select available devices.</value>
+  </data>
+  <data name="Stopping" xml:space="preserve">
+    <value>Stopping…</value>
+  </data>
+  <data name="ConnectingDevices" xml:space="preserve">
+    <value>Connecting audio devices…</value>
+  </data>
+  <data name="MonitoringOn" xml:space="preserve">
+    <value>Monitoring is on</value>
+  </data>
+  <data name="MonitoringActiveHint" xml:space="preserve">
+    <value>Microphone audio is routed to the selected output device.</value>
+  </data>
+  <data name="MonitoringStopped" xml:space="preserve">
+    <value>Monitoring stopped</value>
+  </data>
+  <data name="DeviceUnavailable" xml:space="preserve">
+    <value>The device is unavailable. Reconnect it and refresh the device list.</value>
+  </data>
+  <data name="DeviceBusy" xml:space="preserve">
+    <value>The device is busy. Close the app using it in exclusive mode.</value>
+  </data>
+  <data name="MicrophoneAccessDenied" xml:space="preserve">
+    <value>Check the Windows microphone permissions for desktop apps.</value>
+  </data>
+  <data name="UnsupportedAudioFormat" xml:space="preserve">
+    <value>The device does not support the required audio format. Try another device.</value>
+  </data>
+  <data name="AudioServiceUnavailable" xml:space="preserve">
+    <value>The Windows Audio service is unavailable.</value>
+  </data>
+  <data name="WindowsAudioError" xml:space="preserve">
+    <value>Windows Audio error (0x{0:X8}). Check connections and refresh the device list.</value>
+  </data>
+  <data name="AudioDevice" xml:space="preserve">
+    <value>Audio device</value>
+  </data>
+</root>

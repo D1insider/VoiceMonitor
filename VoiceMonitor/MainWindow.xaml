@@ -1,6 +1,7 @@
 <Window x:Class="VoiceMonitor.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:VoiceMonitor"
         Title="Voice Monitor" Width="792" Height="735" MinWidth="600" MinHeight="620"
         WindowStartupLocation="CenterScreen" Background="#101319" Foreground="#F3F5F9"
         FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
@@ -244,10 +245,10 @@
                 </Border>
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock Text="Voice Monitor" FontSize="24" FontWeight="SemiBold" />
-                    <TextBlock Text="Прослушивание микрофона" Style="{StaticResource Secondary}" />
+                    <TextBlock Text="{local:Translate MicrophoneMonitoring}" Style="{StaticResource Secondary}" />
                 </StackPanel>
             </StackPanel>
-            <Button x:Name="SettingsButton" Grid.Column="1" Content="Настройки" Click="ToggleSettings"
+            <Button x:Name="SettingsButton" Grid.Column="1" Content="{local:Translate Settings}" Click="ToggleSettings"
                     MinWidth="118" VerticalAlignment="Center" />
         </Grid>
 
@@ -260,12 +261,12 @@
                 <StackPanel Margin="0,0,14,0" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#8793AC" Margin="0,0,9,0" />
-                        <TextBlock x:Name="StatusTitle" Text="Прослушивание выключено" FontWeight="SemiBold" />
+                        <TextBlock x:Name="StatusTitle" Text="{local:Translate MonitoringOff}" FontWeight="SemiBold" />
                     </StackPanel>
-                    <TextBlock x:Name="StatusDetail" Margin="17,3,0,0" Text="Для прослушивания используйте наушники."
+                    <TextBlock x:Name="StatusDetail" Margin="17,3,0,0" Text="{local:Translate HeadphonesHint}"
                                Style="{StaticResource Secondary}" />
                 </StackPanel>
-                <Button x:Name="MonitorButton" Grid.Column="1" Content="Начать прослушивание" Height="43" MinWidth="195"
+                <Button x:Name="MonitorButton" Grid.Column="1" Content="{local:Translate StartMonitoring}" Height="43" MinWidth="195"
                         Background="{StaticResource Accent}" BorderBrush="{StaticResource Accent}"
                         Foreground="#17122C" Click="ToggleMonitor" />
             </Grid>
@@ -281,15 +282,15 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Text="Аудиоустройства" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
-                                <Button x:Name="RefreshButton" Grid.Column="1" Content="Обновить список"
+                                <TextBlock Text="{local:Translate AudioDevices}" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
+                                <Button x:Name="RefreshButton" Grid.Column="1" Content="{local:Translate RefreshDevices}"
                                         Height="32" FontSize="12" Click="RefreshDevices" />
                             </Grid>
-                            <TextBlock Text="Микрофон" FontWeight="SemiBold" Margin="0,0,0,6" />
-                            <ComboBox x:Name="InputPicker" AutomationProperties.Name="Микрофон"
+                            <TextBlock Text="{local:Translate Microphone}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                            <ComboBox x:Name="InputPicker" AutomationProperties.Name="{local:Translate Microphone}"
                                       ItemTemplate="{StaticResource DeviceName}" SelectionChanged="DeviceChanged" />
-                            <TextBlock Text="Устройство вывода" FontWeight="SemiBold" Margin="0,13,0,6" />
-                            <ComboBox x:Name="OutputPicker" AutomationProperties.Name="Устройство вывода"
+                            <TextBlock Text="{local:Translate OutputDevice}" FontWeight="SemiBold" Margin="0,13,0,6" />
+                            <ComboBox x:Name="OutputPicker" AutomationProperties.Name="{local:Translate OutputDevice}"
                                       ItemTemplate="{StaticResource DeviceName}" SelectionChanged="DeviceChanged" />
                         </StackPanel>
                     </Border>
@@ -300,14 +301,14 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Text="Громкость прослушивания" Style="{StaticResource SectionTitle}"
+                                <TextBlock Text="{local:Translate MonitoringVolume}" Style="{StaticResource SectionTitle}"
                                            VerticalAlignment="Center" />
                                 <Border Grid.Column="1" Background="#2A2441" CornerRadius="7" Padding="9,4" MinWidth="58">
                                     <TextBlock x:Name="VolumeValue" Foreground="#D9CFFF" FontWeight="SemiBold"
                                                HorizontalAlignment="Center" Text="50%" />
                                 </Border>
                             </Grid>
-                            <Slider x:Name="VolumeSlider" AutomationProperties.Name="Громкость прослушивания" Margin="0,6,0,0"
+                            <Slider x:Name="VolumeSlider" AutomationProperties.Name="{local:Translate MonitoringVolume}" Margin="0,6,0,0"
                                     Minimum="0" Maximum="100" Value="50" SmallChange="1" LargeChange="10"
                                     TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="VolumeChanged" />
                             <Grid Margin="0,0,0,15">
@@ -315,8 +316,8 @@
                                 <TextBlock Text="100%" Style="{StaticResource Secondary}" HorizontalAlignment="Right" />
                             </Grid>
                             <Border Height="1" Background="{StaticResource Line}" Margin="0,0,0,12" />
-                            <TextBlock Text="Уровень сигнала микрофона" Style="{StaticResource Secondary}" Margin="0,0,0,8" />
-                            <ProgressBar x:Name="InputLevel" AutomationProperties.Name="Уровень сигнала микрофона"
+                            <TextBlock Text="{local:Translate MicrophoneLevel}" Style="{StaticResource Secondary}" Margin="0,0,0,8" />
+                            <ProgressBar x:Name="InputLevel" AutomationProperties.Name="{local:Translate MicrophoneLevel}"
                                          Maximum="1" />
                             <Border Height="1" Background="{StaticResource Line}" Margin="0,14,0,12" />
                             <Grid>
@@ -325,15 +326,15 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Margin="0,0,12,0">
-                                    <CheckBox x:Name="NoiseSuppressionCheck" Content="Шумоподавление"
+                                    <CheckBox x:Name="NoiseSuppressionCheck" Content="{local:Translate NoiseSuppression}"
                                               Checked="NoiseSuppressionChanged" Unchecked="NoiseSuppressionChanged" />
-                                    <TextBlock Text="Приглушает фон и щелчки клавиш."
+                                    <TextBlock Text="{local:Translate NoiseSuppressionHint}"
                                                Style="{StaticResource Secondary}" Margin="54,4,0,0" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="1">
-                                    <CheckBox x:Name="SpeechOnlyCheck" Content="Только речь"
+                                    <CheckBox x:Name="SpeechOnlyCheck" Content="{local:Translate SpeechOnly}"
                                               Checked="SpeechOnlyChanged" Unchecked="SpeechOnlyChanged" />
-                                    <TextBlock Text="В паузах глушит звук и обнуляет индикатор."
+                                    <TextBlock Text="{local:Translate SpeechOnlyHint}"
                                                Style="{StaticResource Secondary}" Margin="54,4,0,0" />
                                 </StackPanel>
                             </Grid>
@@ -344,27 +345,27 @@
                 <StackPanel x:Name="SettingsPage" Visibility="Collapsed">
                     <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                         <StackPanel>
-                            <TextBlock Text="Запуск" Style="{StaticResource SectionTitle}" Margin="0,0,0,15" />
-                            <CheckBox x:Name="AutoMonitorCheck" Content="Включать прослушивание при открытии приложения"
+                            <TextBlock Text="{local:Translate Startup}" Style="{StaticResource SectionTitle}" Margin="0,0,0,15" />
+                            <CheckBox x:Name="AutoMonitorCheck" Content="{local:Translate AutoMonitor}"
                                       Checked="SettingsChanged" Unchecked="SettingsChanged" />
                         </StackPanel>
                     </Border>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
-                            <TextBlock Text="Буфер воспроизведения" Style="{StaticResource SectionTitle}" Margin="0,0,0,6" />
-                            <TextBlock Text="Для самой быстрой реакции выберите минимальный буфер. Если звук прерывается, увеличьте его."
+                            <TextBlock Text="{local:Translate PlaybackBuffer}" Style="{StaticResource SectionTitle}" Margin="0,0,0,6" />
+                            <TextBlock Text="{local:Translate PlaybackBufferHint}"
                                        Style="{StaticResource Secondary}" Margin="0,0,0,12" />
-                            <ComboBox x:Name="BufferPicker" AutomationProperties.Name="Буфер воспроизведения"
+                            <ComboBox x:Name="BufferPicker" AutomationProperties.Name="{local:Translate PlaybackBuffer}"
                                       SelectedValuePath="Tag" SelectionChanged="SettingsChanged">
-                                <ComboBoxItem Tag="12">Минимальный</ComboBoxItem>
-                                <ComboBoxItem Tag="20">Стандартный</ComboBoxItem>
-                                <ComboBoxItem Tag="45">Увеличенный</ComboBoxItem>
+                                <ComboBoxItem Tag="12" Content="{local:Translate MinimumBuffer}" />
+                                <ComboBoxItem Tag="20" Content="{local:Translate StandardBuffer}" />
+                                <ComboBoxItem Tag="45" Content="{local:Translate IncreasedBuffer}" />
                             </ComboBox>
                             <TextBlock x:Name="BufferHint" Style="{StaticResource Secondary}" Margin="0,9,0,0"
-                                       Text="Значение применяется при следующем запуске прослушивания." />
+                                       Text="{local:Translate BufferAppliesNextStart}" />
                         </StackPanel>
                     </Border>
-                    <TextBlock x:Name="SaveStatus" Text="Настройки сохраняются автоматически."
+                    <TextBlock x:Name="SaveStatus" Text="{local:Translate SettingsSavedAutomatically}"
                                Style="{StaticResource Secondary}" Margin="5,13,5,0" />
                 </StackPanel>
             </Grid>
