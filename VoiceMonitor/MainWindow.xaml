@@ -1,0 +1,373 @@
+<Window x:Class="VoiceMonitor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Voice Monitor" Width="792" Height="735" MinWidth="600" MinHeight="620"
+        WindowStartupLocation="CenterScreen" Background="#101319" Foreground="#F3F5F9"
+        FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Muted" Color="#AEB8CB" />
+        <SolidColorBrush x:Key="Accent" Color="#AA9AFF" />
+        <SolidColorBrush x:Key="CardBrush" Color="#191E28" />
+        <SolidColorBrush x:Key="Line" Color="#343D4E" />
+
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource CardBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="20" />
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="Secondary" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Muted}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#232A37" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="Foreground" Value="#F3F5F9" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Height" Value="38" />
+            <Setter Property="Padding" Value="13,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Chrome" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="9">
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="#9B8AF9" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="White" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Chrome" Property="Opacity" Value="0.82" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Chrome" Property="Opacity" Value="0.55" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#F3F5F9" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="Option" Background="{TemplateBinding Background}" Margin="3,1" CornerRadius="6">
+                            <ContentPresenter Margin="{TemplateBinding Padding}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Option" Property="Background" Value="#393356" />
+                            </Trigger>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Option" Property="Background" Value="#404961" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="42" />
+            <Setter Property="Foreground" Value="#F3F5F9" />
+            <Setter Property="Background" Value="#121720" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="MaxDropDownHeight" Value="275" />
+            <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="DropdownButton" Focusable="False" ClickMode="Press"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="{Binding Background, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                                BorderBrush="{Binding BorderBrush, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                                BorderThickness="1" CornerRadius="8">
+                                            <Path Data="M 0 0 L 4.5 4.5 L 9 0" Stroke="#AEB8CB" StrokeThickness="1.5"
+                                                  HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,15,0" />
+                                        </Border>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter Margin="12,0,34,0" VerticalAlignment="Center" IsHitTestVisible="False"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" />
+                            <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Margin="0,3,0,0"
+                                   Focusable="False" IsOpen="{TemplateBinding IsDropDownOpen}" PopupAnimation="Fade">
+                                <Border Background="#1E2532" BorderBrush="{StaticResource Line}" BorderThickness="1"
+                                        CornerRadius="8" MinWidth="{TemplateBinding ActualWidth}"
+                                        MaxWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                        Padding="0,4">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter /></ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="BorderBrush" Value="#766BB5" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.6" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <DataTemplate x:Key="DeviceName">
+            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
+        </DataTemplate>
+        <Style TargetType="Slider">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="IsMoveToPointEnabled" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid>
+                            <Border Height="6" Background="#343C4E" CornerRadius="3" />
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="Slider.DecreaseLarge">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Background="Transparent">
+                                                    <Border Height="6" Background="{StaticResource Accent}" CornerRadius="3" />
+                                                </Border>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="Slider.IncreaseLarge">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Background="Transparent" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="18" Height="18" Cursor="Hand">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Ellipse Fill="#DCD4FF" Stroke="#101319" StrokeThickness="2" />
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#F3F5F9" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <Border x:Name="Pill" Width="42" Height="24" CornerRadius="12"
+                                    Background="#333D50" BorderBrush="#63708A" BorderThickness="1">
+                                <Ellipse x:Name="Knob" Width="16" Height="16" Fill="#E8ECF5"
+                                         HorizontalAlignment="Left" VerticalAlignment="Center" Margin="3,0" />
+                            </Border>
+                            <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" />
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Pill" Property="Background" Value="{StaticResource Accent}" />
+                                <Setter TargetName="Knob" Property="Fill" Value="#1F173D" />
+                                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Pill" Property="BorderBrush" Value="White" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ProgressBar">
+            <Setter Property="Height" Value="6" />
+            <Setter Property="Background" Value="#343C4E" />
+            <Setter Property="Foreground" Value="#78DFC4" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid>
+                            <Border x:Name="PART_Track" Background="{TemplateBinding Background}" CornerRadius="3" />
+                            <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}"
+                                    CornerRadius="3" HorizontalAlignment="Left" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel Margin="28,22,28,18">
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,19">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal">
+                <Border Width="45" Height="45" CornerRadius="13" Background="#292341" Margin="0,0,13,0">
+                    <Path Data="M1 12 L4 12 L7 6 L10 18 L14 3 L18 21 L22 8 L25 12 L29 12"
+                          Stroke="{StaticResource Accent}" StrokeThickness="2" StrokeLineJoin="Round"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Voice Monitor" FontSize="24" FontWeight="SemiBold" />
+                    <TextBlock Text="Прослушивание микрофона" Style="{StaticResource Secondary}" />
+                </StackPanel>
+            </StackPanel>
+            <Button x:Name="SettingsButton" Grid.Column="1" Content="Настройки" Click="ToggleSettings"
+                    MinWidth="118" VerticalAlignment="Center" />
+        </Grid>
+
+        <Border DockPanel.Dock="Bottom" Style="{StaticResource Card}" Padding="18,12" Margin="0,14,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,14,0" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#8793AC" Margin="0,0,9,0" />
+                        <TextBlock x:Name="StatusTitle" Text="Прослушивание выключено" FontWeight="SemiBold" />
+                    </StackPanel>
+                    <TextBlock x:Name="StatusDetail" Margin="17,3,0,0" Text="Для прослушивания используйте наушники."
+                               Style="{StaticResource Secondary}" />
+                </StackPanel>
+                <Button x:Name="MonitorButton" Grid.Column="1" Content="Начать прослушивание" Height="43" MinWidth="195"
+                        Background="{StaticResource Accent}" BorderBrush="{StaticResource Accent}"
+                        Foreground="#17122C" Click="ToggleMonitor" />
+            </Grid>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid>
+                <StackPanel x:Name="MonitorPage">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Аудиоустройства" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
+                                <Button x:Name="RefreshButton" Grid.Column="1" Content="Обновить список"
+                                        Height="32" FontSize="12" Click="RefreshDevices" />
+                            </Grid>
+                            <TextBlock Text="Микрофон" FontWeight="SemiBold" Margin="0,0,0,6" />
+                            <ComboBox x:Name="InputPicker" AutomationProperties.Name="Микрофон"
+                                      ItemTemplate="{StaticResource DeviceName}" SelectionChanged="DeviceChanged" />
+                            <TextBlock Text="Устройство вывода" FontWeight="SemiBold" Margin="0,13,0,6" />
+                            <ComboBox x:Name="OutputPicker" AutomationProperties.Name="Устройство вывода"
+                                      ItemTemplate="{StaticResource DeviceName}" SelectionChanged="DeviceChanged" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Громкость прослушивания" Style="{StaticResource SectionTitle}"
+                                           VerticalAlignment="Center" />
+                                <Border Grid.Column="1" Background="#2A2441" CornerRadius="7" Padding="9,4" MinWidth="58">
+                                    <TextBlock x:Name="VolumeValue" Foreground="#D9CFFF" FontWeight="SemiBold"
+                                               HorizontalAlignment="Center" Text="50%" />
+                                </Border>
+                            </Grid>
+                            <Slider x:Name="VolumeSlider" AutomationProperties.Name="Громкость прослушивания" Margin="0,6,0,0"
+                                    Minimum="0" Maximum="100" Value="50" SmallChange="1" LargeChange="10"
+                                    TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="VolumeChanged" />
+                            <Grid Margin="0,0,0,15">
+                                <TextBlock Text="0%" Style="{StaticResource Secondary}" />
+                                <TextBlock Text="100%" Style="{StaticResource Secondary}" HorizontalAlignment="Right" />
+                            </Grid>
+                            <Border Height="1" Background="{StaticResource Line}" Margin="0,0,0,12" />
+                            <TextBlock Text="Уровень сигнала микрофона" Style="{StaticResource Secondary}" Margin="0,0,0,8" />
+                            <ProgressBar x:Name="InputLevel" AutomationProperties.Name="Уровень сигнала микрофона"
+                                         Maximum="1" />
+                            <Border Height="1" Background="{StaticResource Line}" Margin="0,14,0,12" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,12,0">
+                                    <CheckBox x:Name="NoiseSuppressionCheck" Content="Шумоподавление"
+                                              Checked="NoiseSuppressionChanged" Unchecked="NoiseSuppressionChanged" />
+                                    <TextBlock Text="Приглушает фон и щелчки клавиш."
+                                               Style="{StaticResource Secondary}" Margin="54,4,0,0" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <CheckBox x:Name="SpeechOnlyCheck" Content="Только речь"
+                                              Checked="SpeechOnlyChanged" Unchecked="SpeechOnlyChanged" />
+                                    <TextBlock Text="В паузах глушит звук и обнуляет индикатор."
+                                               Style="{StaticResource Secondary}" Margin="54,4,0,0" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel x:Name="SettingsPage" Visibility="Collapsed">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Запуск" Style="{StaticResource SectionTitle}" Margin="0,0,0,15" />
+                            <CheckBox x:Name="AutoMonitorCheck" Content="Включать прослушивание при открытии приложения"
+                                      Checked="SettingsChanged" Unchecked="SettingsChanged" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Буфер воспроизведения" Style="{StaticResource SectionTitle}" Margin="0,0,0,6" />
+                            <TextBlock Text="Для самой быстрой реакции выберите минимальный буфер. Если звук прерывается, увеличьте его."
+                                       Style="{StaticResource Secondary}" Margin="0,0,0,12" />
+                            <ComboBox x:Name="BufferPicker" AutomationProperties.Name="Буфер воспроизведения"
+                                      SelectedValuePath="Tag" SelectionChanged="SettingsChanged">
+                                <ComboBoxItem Tag="12">Минимальный</ComboBoxItem>
+                                <ComboBoxItem Tag="20">Стандартный</ComboBoxItem>
+                                <ComboBoxItem Tag="45">Увеличенный</ComboBoxItem>
+                            </ComboBox>
+                            <TextBlock x:Name="BufferHint" Style="{StaticResource Secondary}" Margin="0,9,0,0"
+                                       Text="Значение применяется при следующем запуске прослушивания." />
+                        </StackPanel>
+                    </Border>
+                    <TextBlock x:Name="SaveStatus" Text="Настройки сохраняются автоматически."
+                               Style="{StaticResource Secondary}" Margin="5,13,5,0" />
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
