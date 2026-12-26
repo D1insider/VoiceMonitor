@@ -252,6 +252,16 @@
                     MinWidth="118" VerticalAlignment="Center" />
         </Grid>
 
+        <Border x:Name="UpdateBanner" DockPanel.Dock="Top" Style="{StaticResource Card}"
+                Padding="14,8" Margin="0,0,0,12" Visibility="Collapsed">
+            <DockPanel>
+                <Button x:Name="UpdateButton" DockPanel.Dock="Right" Content="{local:Translate InstallUpdate}"
+                        Click="InstallUpdate" Margin="12,0,0,0" />
+                <TextBlock x:Name="UpdateMessage" TextWrapping="Wrap" VerticalAlignment="Center"
+                           AutomationProperties.LiveSetting="Polite" />
+            </DockPanel>
+        </Border>
+
         <Border DockPanel.Dock="Bottom" Style="{StaticResource Card}" Padding="18,12" Margin="0,14,0,0">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -320,24 +330,10 @@
                             <ProgressBar x:Name="InputLevel" AutomationProperties.Name="{local:Translate MicrophoneLevel}"
                                          Maximum="1" />
                             <Border Height="1" Background="{StaticResource Line}" Margin="0,14,0,12" />
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Margin="0,0,12,0">
-                                    <CheckBox x:Name="NoiseSuppressionCheck" Content="{local:Translate NoiseSuppression}"
-                                              Checked="NoiseSuppressionChanged" Unchecked="NoiseSuppressionChanged" />
-                                    <TextBlock Text="{local:Translate NoiseSuppressionHint}"
-                                               Style="{StaticResource Secondary}" Margin="54,4,0,0" />
-                                </StackPanel>
-                                <StackPanel Grid.Column="1">
-                                    <CheckBox x:Name="SpeechOnlyCheck" Content="{local:Translate SpeechOnly}"
-                                              Checked="SpeechOnlyChanged" Unchecked="SpeechOnlyChanged" />
-                                    <TextBlock Text="{local:Translate SpeechOnlyHint}"
-                                               Style="{StaticResource Secondary}" Margin="54,4,0,0" />
-                                </StackPanel>
-                            </Grid>
+                            <CheckBox x:Name="SpeechOnlyCheck" Content="{local:Translate SpeechOnly}"
+                                      Checked="SpeechOnlyChanged" Unchecked="SpeechOnlyChanged" />
+                            <TextBlock Text="{local:Translate SpeechOnlyHint}"
+                                       Style="{StaticResource Secondary}" Margin="54,4,0,0" />
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -360,6 +356,23 @@
                                       Click="ChangeRememberWindowSize" Margin="0,12,0,0" />
                             <Button Content="{local:Translate ResetWindowSize}" Click="ResetWindowSize"
                                     HorizontalAlignment="Left" Margin="54,8,0,0" />
+                            <TextBlock Text="{local:Translate InterfaceLanguage}" FontWeight="SemiBold" Margin="0,16,0,6" />
+                            <ComboBox x:Name="LanguagePicker" AutomationProperties.Name="{local:Translate InterfaceLanguage}"
+                                      SelectedValuePath="Tag" SelectionChanged="ChangeLanguage">
+                                <ComboBoxItem Tag="auto" Content="{local:Translate AutomaticLanguage}" />
+                                <ComboBoxItem Tag="ru" Content="Русский" />
+                                <ComboBoxItem Tag="en" Content="English" />
+                            </ComboBox>
+                            <TextBlock Text="{local:Translate LanguageRestartHint}" Style="{StaticResource Secondary}"
+                                       Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <Button x:Name="CheckUpdatesButton" Content="{local:Translate CheckUpdates}"
+                                    Click="CheckForUpdates" HorizontalAlignment="Left" />
+                            <TextBlock x:Name="UpdateCheckStatus" Style="{StaticResource Secondary}"
+                                       Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite" />
                         </StackPanel>
                     </Border>
                     <Border Style="{StaticResource Card}" Margin="0,0,0,12">

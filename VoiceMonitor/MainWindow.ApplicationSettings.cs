@@ -43,6 +43,7 @@ public partial class MainWindow
 
     private void LoadApplicationSettings()
     {
+        LanguagePicker.SelectedValue = preferences.Language;
         CloseToTrayCheck.IsChecked = preferences.CloseToTray;
         RememberWindowSizeCheck.IsChecked = preferences.RememberWindowSize;
         try
@@ -54,6 +55,15 @@ public partial class MainWindow
             StartWithWindowsCheck.IsEnabled = false;
             StartupError.Visibility = Visibility.Visible;
         }
+    }
+
+    private void ChangeLanguage(object sender, RoutedEventArgs e)
+    {
+        if (initializing || LanguagePicker.SelectedValue is not string language)
+            return;
+
+        preferences.Language = language;
+        ScheduleSave();
     }
 
     private void ChangeWindowsStartup(object sender, RoutedEventArgs e)
@@ -104,6 +114,9 @@ public partial class MainWindow
             trayMenu.Items.Add(Get("OpenWindow"), null, (_, _) => RestoreFromTray());
             trayMenu.Items.Add(Get("ExitApplication"), null, (_, _) =>
             {
+                if (installingUpdate)
+                    return;
+
                 exitRequested = true;
                 Close();
             });

@@ -14,8 +14,8 @@ internal sealed class Preferences
     public int Volume { get; set; } = 50;
     public int BufferMs { get; set; } = 20;
     public bool AutoMonitor { get; set; }
-    public bool NoiseSuppression { get; set; }
     public bool SpeechOnly { get; set; }
+    public string Language { get; set; } = "auto";
     public bool CloseToTray { get; set; }
     public bool RememberWindowSize { get; set; } = true;
     public double? WindowWidth { get; set; }
@@ -30,6 +30,8 @@ internal sealed class Preferences
                 var preferences = JsonSerializer.Deserialize<Preferences>(File.ReadAllText(SettingsPath)) ?? new();
                 preferences.InputId ??= "";
                 preferences.OutputId ??= "";
+                if (preferences.Language is not ("ru" or "en"))
+                    preferences.Language = "auto";
                 preferences.Volume = Math.Clamp(preferences.Volume, 0, 100);
                 if (preferences.BufferMs is not (12 or 20 or 45))
                     preferences.BufferMs = 20;

@@ -20,7 +20,7 @@ public partial class MainWindow : Window
     private static readonly Brush StartText = BrushFrom("#17122C");
     private static readonly Brush StopText = BrushFrom("#F3F5F9");
 
-    private readonly Preferences preferences = Preferences.Load();
+    private readonly Preferences preferences;
     private readonly DispatcherTimer levelTimer = new() { Interval = TimeSpan.FromMilliseconds(35) };
     private readonly DispatcherTimer saveTimer = new() { Interval = TimeSpan.FromMilliseconds(350) };
     private MonitorSession? session;
@@ -29,8 +29,11 @@ public partial class MainWindow : Window
     private bool settingsDirty;
     private float displayPeak;
 
-    public MainWindow()
+    public MainWindow() : this(Preferences.Load()) { }
+
+    internal MainWindow(Preferences preferences)
     {
+        this.preferences = preferences;
         InitializeComponent();
         ConfigureWindowSize();
         SourceInitialized += (_, _) =>
@@ -53,13 +56,13 @@ public partial class MainWindow : Window
         Loaded -= WindowLoaded;
         VolumeSlider.Value = preferences.Volume;
         AutoMonitorCheck.IsChecked = preferences.AutoMonitor;
-        NoiseSuppressionCheck.IsChecked = preferences.NoiseSuppression;
         SpeechOnlyCheck.IsChecked = preferences.SpeechOnly;
         BufferPicker.SelectedValue = preferences.BufferMs.ToString();
         LoadApplicationSettings();
         RefreshDeviceList();
         initializing = false;
         levelTimer.Start();
+        _ = CheckForUpdatesAsync(showResult: false);
 
         if (preferences.AutoMonitor && CanStart)
             await StartMonitoring();
@@ -178,16 +181,6 @@ public partial class MainWindow : Window
         ScheduleSave();
     }
 
-    private void NoiseSuppressionChanged(object sender, RoutedEventArgs e)
-    {
-        if (initializing)
-            return;
-
-        preferences.NoiseSuppression = NoiseSuppressionCheck.IsChecked == true;
-        session?.SetNoiseSuppression(preferences.NoiseSuppression);
-        ScheduleSave();
-    }
-
     private void SpeechOnlyChanged(object sender, RoutedEventArgs e)
     {
         if (initializing)
@@ -232,7 +225,7 @@ public partial class MainWindow : Window
         SetStatus(Get("ConnectingDevices"), "", IdleBrush);
 
         var active = new MonitorSession(preferences.InputId, preferences.OutputId, preferences.BufferMs,
-            (float)VolumeSlider.Value / 100f, preferences.NoiseSuppression, preferences.SpeechOnly);
+            (float)VolumeSlider.Value / 100f, preferences.SpeechOnly);
         session = active;
         try
         {
@@ -321,6 +314,12 @@ public partial class MainWindow : Window
         if (e.Cancel)
             return;
 
+        if (installingUpdate && Application.Current is not App { IsSessionEnding: true })
+        {
+            e.Cancel = true;
+            return;
+        }
+
         if (preferences.CloseToTray && !exitRequested && Application.Current is not App { IsSessionEnding: true })
         {
             e.Cancel = true;
@@ -335,6 +334,8 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        updateLifetime.Cancel();
+        updateLifetime.Dispose();
         trayIcon?.Dispose();
         trayMenu?.Dispose();
         trayImage?.Dispose();

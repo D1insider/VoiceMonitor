@@ -43,12 +43,6 @@
   <data name="MicrophoneLevel" xml:space="preserve">
     <value>Уровень сигнала микрофона</value>
   </data>
-  <data name="NoiseSuppression" xml:space="preserve">
-    <value>Шумоподавление</value>
-  </data>
-  <data name="NoiseSuppressionHint" xml:space="preserve">
-    <value>Приглушает фон и щелчки клавиш.</value>
-  </data>
   <data name="SpeechOnly" xml:space="preserve">
     <value>Только речь</value>
   </data>
@@ -165,5 +159,41 @@
   </data>
   <data name="ExitApplication" xml:space="preserve">
     <value>Выход</value>
+  </data>
+  <data name="InterfaceLanguage" xml:space="preserve">
+    <value>Язык интерфейса</value>
+  </data>
+  <data name="AutomaticLanguage" xml:space="preserve">
+    <value>Автоматически (язык Windows)</value>
+  </data>
+  <data name="LanguageRestartHint" xml:space="preserve">
+    <value>Язык изменится после перезапуска приложения.</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="CheckingUpdates" xml:space="preserve">
+    <value>Проверяем обновления…</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Доступна новая версия Voice Monitor {0}</value>
+  </data>
+  <data name="InstallUpdate" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="DownloadingUpdate" xml:space="preserve">
+    <value>Скачиваем и проверяем обновление…</value>
+  </data>
+  <data name="UpdateCurrent" xml:space="preserve">
+    <value>Установлена последняя версия.</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Не удалось проверить обновления. Попробуйте ещё раз.</value>
+  </data>
+  <data name="UpdateInstallFailed" xml:space="preserve">
+    <value>Не удалось установить обновление. Проверьте доступ к папке приложения и закройте другие окна Voice Monitor.</value>
+  </data>
+  <data name="UpdateRequiresStandalone" xml:space="preserve">
+    <value>Для обновления скачайте готовый VoiceMonitor.exe со страницы релизов.</value>
   </data>
 </root>

@@ -43,12 +43,6 @@
   <data name="MicrophoneLevel" xml:space="preserve">
     <value>Microphone level</value>
   </data>
-  <data name="NoiseSuppression" xml:space="preserve">
-    <value>Noise suppression</value>
-  </data>
-  <data name="NoiseSuppressionHint" xml:space="preserve">
-    <value>Reduces background noise and keyboard clicks.</value>
-  </data>
   <data name="SpeechOnly" xml:space="preserve">
     <value>Speech only</value>
   </data>
@@ -165,5 +159,41 @@
   </data>
   <data name="ExitApplication" xml:space="preserve">
     <value>Exit</value>
+  </data>
+  <data name="InterfaceLanguage" xml:space="preserve">
+    <value>Interface language</value>
+  </data>
+  <data name="AutomaticLanguage" xml:space="preserve">
+    <value>Automatic (Windows display language)</value>
+  </data>
+  <data name="LanguageRestartHint" xml:space="preserve">
+    <value>The language changes after you restart the app.</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="CheckingUpdates" xml:space="preserve">
+    <value>Checking for updates…</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Voice Monitor {0} is available</value>
+  </data>
+  <data name="InstallUpdate" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="DownloadingUpdate" xml:space="preserve">
+    <value>Downloading and verifying the update…</value>
+  </data>
+  <data name="UpdateCurrent" xml:space="preserve">
+    <value>You have the latest version.</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Could not check for updates. Try again.</value>
+  </data>
+  <data name="UpdateInstallFailed" xml:space="preserve">
+    <value>Could not install the update. Check that you can write to the app folder and close any other Voice Monitor windows.</value>
+  </data>
+  <data name="UpdateRequiresStandalone" xml:space="preserve">
+    <value>Download the standalone VoiceMonitor.exe from GitHub Releases to update.</value>
   </data>
 </root>

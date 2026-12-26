@@ -1,6 +1,6 @@
 # Voice Monitor
 
-Voice Monitor lets you hear your microphone through headphones or another audio output on Windows. The app includes volume control, noise suppression, and a speech-only mode. The interface follows the Windows display language at startup. Russian and English are available, with English used for other display languages.
+Voice Monitor lets you hear your microphone through headphones or another audio output on Windows. The app includes volume control and a speech-only mode. In Settings, you can choose English, Russian, or the Windows display language.
 
 ## Download and run
 

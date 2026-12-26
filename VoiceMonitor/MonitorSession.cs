@@ -8,13 +8,11 @@ internal sealed class MonitorSession : IDisposable
     private readonly ManualResetEvent stop = new(false);
     private float gain;
     private float peak;
-    private bool suppressNoise;
     private bool speechOnly;
 
-    public MonitorSession(string inputId, string outputId, int bufferMs, float gain, bool suppressNoise, bool speechOnly)
+    public MonitorSession(string inputId, string outputId, int bufferMs, float gain, bool speechOnly)
     {
         this.gain = gain;
-        this.suppressNoise = suppressNoise;
         this.speechOnly = speechOnly;
         Completion = Task.Factory.StartNew(() => Run(inputId, outputId, bufferMs),
             CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
@@ -24,7 +22,6 @@ internal sealed class MonitorSession : IDisposable
     public Task Completion { get; }
     public float Peak => Volatile.Read(ref peak);
     public void SetGain(float value) => Volatile.Write(ref gain, value);
-    public void SetNoiseSuppression(bool enabled) => Volatile.Write(ref suppressNoise, enabled);
     public void SetSpeechOnly(bool enabled) => Volatile.Write(ref speechOnly, enabled);
     public void Stop() => stop.Set();
     public void Dispose() => stop.Dispose();
@@ -64,7 +61,6 @@ internal sealed class MonitorSession : IDisposable
             int reserve = lowLatency ? 96 : 480;
             int burstAllowance = lowLatency ? 480 : 1440;
             SampleBuffer samples = new(Math.Max(4800, target * 2));
-            NoiseSuppressor suppressor = new();
             SpeechGate speechGate = new();
             bool gateEnabled = false;
             WaitHandle[] handles = [stop, rendered, captured];
@@ -77,7 +73,7 @@ internal sealed class MonitorSession : IDisposable
 
             while (WaitHandle.WaitAny(handles) != 0)
             {
-                ReadCapture(reader, samples, suppressor, speechGate, ref gateEnabled);
+                ReadCapture(reader, samples, speechGate, ref gateEnabled);
                 FillOutput(render, writer, samples, target, reserve, burstAllowance);
             }
         }
@@ -102,7 +98,7 @@ internal sealed class MonitorSession : IDisposable
         }
     }
 
-    private unsafe void ReadCapture(ICaptureClient reader, SampleBuffer samples, NoiseSuppressor suppressor,
+    private unsafe void ReadCapture(ICaptureClient reader, SampleBuffer samples,
         SpeechGate speechGate, ref bool gateEnabled)
     {
         float packetPeak = 0;
@@ -118,13 +114,9 @@ internal sealed class MonitorSession : IDisposable
             {
                 var input = (float*)data;
                 bool silent = (flags & 2) != 0 || data == IntPtr.Zero;
-                bool enabled = Volatile.Read(ref suppressNoise);
                 bool detectSpeech = Volatile.Read(ref speechOnly);
                 if ((flags & 1) != 0)
-                {
-                    suppressor.Reset();
                     speechGate.ResetAnalysis();
-                }
                 if (detectSpeech != gateEnabled)
                 {
                     speechGate.Reset();
@@ -136,7 +128,7 @@ internal sealed class MonitorSession : IDisposable
                 for (int i = 0; i < frames; i++)
                 {
                     float sample = silent ? 0 : input[i];
-                    float output = suppressor.Process(sample, enabled);
+                    float output = sample;
                     if (gateEnabled)
                         output *= speechGate.GainFor(sample);
                     packetPeak = Math.Max(packetPeak, Math.Abs(gateEnabled ? output : sample));
