@@ -10,6 +10,6 @@
     <Product>Voice Monitor</Product>
     <ApplicationIcon>VoiceMonitor.ico</ApplicationIcon>
     <NeutralLanguage>en</NeutralLanguage>
-    <Version>1.2.1</Version>
+    <Version>1.2.2</Version>
   </PropertyGroup>
 </Project>
