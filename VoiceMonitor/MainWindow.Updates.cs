@@ -1,7 +1,9 @@
 using System.Diagnostics;
+using System.Globalization;
 using System.Net.Http;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Threading;
 using static VoiceMonitor.TranslateExtension;
 
 namespace VoiceMonitor;
@@ -9,9 +11,17 @@ namespace VoiceMonitor;
 public partial class MainWindow
 {
     private readonly CancellationTokenSource updateLifetime = new();
+    private readonly DispatcherTimer updateTimer = new() { Interval = TimeSpan.FromMinutes(5) };
     private ReleaseUpdate? availableUpdate;
     private bool checkingUpdates;
     private bool installingUpdate;
+
+    private void StartUpdateChecks()
+    {
+        updateTimer.Tick += async (_, _) => await CheckForUpdatesAsync(showResult: false);
+        updateTimer.Start();
+        _ = CheckForUpdatesAsync(showResult: false);
+    }
 
     private async void CheckForUpdates(object sender, RoutedEventArgs e) => await CheckForUpdatesAsync(showResult: true);
 
@@ -21,7 +31,7 @@ public partial class MainWindow
             return;
 
         checkingUpdates = true;
-        CheckUpdatesButton.IsEnabled = false;
+        UpdateButton.IsEnabled = CheckUpdatesButton.IsEnabled = false;
         if (showResult)
             UpdateCheckStatus.Text = Get("CheckingUpdates");
 
@@ -29,13 +39,8 @@ public partial class MainWindow
         try
         {
             availableUpdate = await ReleaseUpdates.CheckAsync(cancellation);
-            if (availableUpdate is { Version: var version })
-            {
-                UpdateMessage.Text = string.Format(Get("UpdateAvailable"), version.ToString(version.Revision == 0 ? 3 : 4));
-                UpdateBanner.Visibility = Visibility.Visible;
-                UpdateButton.IsEnabled = PortableUpdate.IsSupported;
-                UpdateCheckStatus.Text = PortableUpdate.IsSupported ? UpdateMessage.Text : Get("UpdateRequiresStandalone");
-            }
+            if (availableUpdate is { } update)
+                ShowAvailableUpdate(update);
             else
             {
                 UpdateBanner.Visibility = Visibility.Collapsed;
@@ -54,8 +59,22 @@ public partial class MainWindow
         {
             checkingUpdates = false;
             if (!cancellation.IsCancellationRequested)
+            {
                 CheckUpdatesButton.IsEnabled = true;
+                UpdateButton.IsEnabled = availableUpdate is not null && PortableUpdate.IsSupported;
+            }
         }
+    }
+
+    private void ShowAvailableUpdate(ReleaseUpdate update)
+    {
+        Version version = update.Version;
+        UpdateMessage.Text = string.Format(Get("UpdateAvailable"), version.Revision <= 0 ? version.ToString(3) : version.ToString());
+        string notes = ReleaseUpdates.NotesForLanguage(update.Notes, CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
+        UpdateNotes.Text = notes.Length > 0 ? notes : Get("UpdateNotesUnavailable");
+        UpdateActivity.Visibility = Visibility.Collapsed;
+        UpdateBanner.Visibility = Visibility.Visible;
+        UpdateCheckStatus.Text = PortableUpdate.IsSupported ? UpdateMessage.Text : Get("UpdateRequiresStandalone");
     }
 
     private async void InstallUpdate(object sender, RoutedEventArgs e)
@@ -66,7 +85,8 @@ public partial class MainWindow
         var cancellation = updateLifetime.Token;
         installingUpdate = true;
         UpdateButton.IsEnabled = CheckUpdatesButton.IsEnabled = false;
-        UpdateMessage.Text = Get("DownloadingUpdate");
+        UpdateActivity.Text = Get("DownloadingUpdate");
+        UpdateActivity.Visibility = Visibility.Visible;
         try
         {
             await PortableUpdate.PrepareAsync(update, cancellation);
@@ -77,7 +97,7 @@ public partial class MainWindow
         {
             Debug.WriteLine(ex);
             if (!cancellation.IsCancellationRequested)
-                UpdateMessage.Text = Get("UpdateInstallFailed");
+                UpdateActivity.Text = Get("UpdateInstallFailed");
         }
         finally
         {

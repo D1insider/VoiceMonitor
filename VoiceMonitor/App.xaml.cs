@@ -6,6 +6,7 @@ namespace VoiceMonitor;
 
 public partial class App : Application
 {
+    private SingleInstance? singleInstance;
     internal bool IsSessionEnding { get; private set; }
 
     protected override void OnStartup(StartupEventArgs e)
@@ -28,10 +29,28 @@ public partial class App : Application
             return;
         }
 
-        MainWindow = new MainWindow(preferences);
-        MainWindow.Show();
+        singleInstance = new SingleInstance();
+        if (!singleInstance.TryAcquire())
+        {
+            singleInstance.ActivateExisting();
+            if (e.Args is [PortableUpdate.FinishArgument, var finishingUpdater, var leftoverStage])
+                PortableUpdate.FinishAsync(finishingUpdater, leftoverStage).GetAwaiter().GetResult();
+            Shutdown();
+            return;
+        }
+
+        var window = new MainWindow(preferences);
+        MainWindow = window;
+        singleInstance.Listen(Dispatcher, window.ShowExistingWindow);
+        window.Show();
         if (e.Args is [PortableUpdate.FinishArgument, var updater, var stageId])
             _ = PortableUpdate.FinishAsync(updater, stageId);
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        singleInstance?.Dispose();
+        base.OnExit(e);
     }
 
     protected override void OnSessionEnding(SessionEndingCancelEventArgs e)

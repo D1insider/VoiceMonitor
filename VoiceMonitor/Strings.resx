@@ -196,4 +196,7 @@
   <data name="UpdateRequiresStandalone" xml:space="preserve">
     <value>Download the standalone VoiceMonitor.exe from GitHub Releases to update.</value>
   </data>
+  <data name="UpdateNotesUnavailable" xml:space="preserve">
+    <value>Release notes are unavailable in this language.</value>
+  </data>
 </root>

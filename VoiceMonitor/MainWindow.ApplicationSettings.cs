@@ -111,7 +111,7 @@ public partial class MainWindow
             using var icon = new Icon(iconStream);
             trayImage = (Icon)icon.Clone();
             trayMenu = new Forms.ContextMenuStrip();
-            trayMenu.Items.Add(Get("OpenWindow"), null, (_, _) => RestoreFromTray());
+            trayMenu.Items.Add(Get("OpenWindow"), null, (_, _) => ShowExistingWindow());
             trayMenu.Items.Add(Get("ExitApplication"), null, (_, _) =>
             {
                 if (installingUpdate)
@@ -121,7 +121,7 @@ public partial class MainWindow
                 Close();
             });
             trayIcon = new Forms.NotifyIcon { Icon = trayImage, Text = Title, ContextMenuStrip = trayMenu };
-            trayIcon.DoubleClick += (_, _) => RestoreFromTray();
+            trayIcon.DoubleClick += (_, _) => ShowExistingWindow();
         }
 
         trayIcon.Visible = true;
@@ -130,13 +130,18 @@ public partial class MainWindow
         levelTimer.Stop();
     }
 
-    private void RestoreFromTray()
+    internal void ShowExistingWindow()
     {
-        Show();
+        if (updateLifetime.IsCancellationRequested)
+            return;
+
+        if (!IsVisible)
+            Show();
         if (WindowState == WindowState.Minimized)
             WindowState = WindowState.Normal;
         Activate();
-        trayIcon!.Visible = false;
+        if (trayIcon is not null)
+            trayIcon.Visible = false;
         levelTimer.Start();
     }
 }

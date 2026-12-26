@@ -62,7 +62,7 @@ public partial class MainWindow : Window
         RefreshDeviceList();
         initializing = false;
         levelTimer.Start();
-        _ = CheckForUpdatesAsync(showResult: false);
+        StartUpdateChecks();
 
         if (preferences.AutoMonitor && CanStart)
             await StartMonitoring();
@@ -334,6 +334,7 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        updateTimer.Stop();
         updateLifetime.Cancel();
         updateLifetime.Dispose();
         trayIcon?.Dispose();

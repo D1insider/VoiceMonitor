@@ -196,4 +196,7 @@
   <data name="UpdateRequiresStandalone" xml:space="preserve">
     <value>Для обновления скачайте готовый VoiceMonitor.exe со страницы релизов.</value>
   </data>
+  <data name="UpdateNotesUnavailable" xml:space="preserve">
+    <value>Описание изменений пока недоступно на этом языке.</value>
+  </data>
 </root>

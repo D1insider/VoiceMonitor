@@ -7,7 +7,7 @@ using System.Text.Json.Serialization;
 
 namespace VoiceMonitor;
 
-internal sealed record ReleaseUpdate(Version Version, Uri Download, long Size, string Digest);
+internal sealed record ReleaseUpdate(Version Version, Uri Download, long Size, string Digest, string? Notes);
 
 internal static class ReleaseUpdates
 {
@@ -42,7 +42,35 @@ internal static class ReleaseUpdates
             throw new InvalidDataException("The update asset is missing or has no valid SHA-256 digest.");
 
         var download = new Uri($"https://github.com/{Repository}/releases/download/{Uri.EscapeDataString(tag)}/{AssetName}");
-        return new ReleaseUpdate(version, download, asset.Size, digest[7..]);
+        return new ReleaseUpdate(version, download, asset.Size, digest[7..], release.Body);
+    }
+
+    public static string NotesForLanguage(string? body, string language)
+    {
+        if (string.IsNullOrWhiteSpace(body))
+            return "";
+
+        // Published release descriptions use separate Markdown sections for the app's two languages.
+        string heading = language == "ru" ? "Русский" : "English";
+        var lines = new List<string>();
+        bool inSection = false;
+        using var reader = new StringReader(body);
+        while (reader.ReadLine() is { } line)
+        {
+            line = line.Trim();
+            if (line.StartsWith("## ", StringComparison.Ordinal))
+            {
+                if (inSection)
+                    break;
+                inSection = line[3..].Equals(heading, StringComparison.OrdinalIgnoreCase);
+            }
+            else if (inSection)
+            {
+                lines.Add(line.StartsWith("- ", StringComparison.Ordinal) ? "• " + line[2..] : line);
+            }
+        }
+
+        return string.Join(Environment.NewLine, lines).Trim();
     }
 
     public static async Task DownloadAsync(ReleaseUpdate update, string destination, CancellationToken cancellation)
@@ -86,7 +114,8 @@ internal static class ReleaseUpdates
         [property: JsonPropertyName("tag_name")] string? Tag,
         [property: JsonPropertyName("draft")] bool Draft,
         [property: JsonPropertyName("prerelease")] bool Prerelease,
-        [property: JsonPropertyName("assets")] GitHubAsset[]? Assets);
+        [property: JsonPropertyName("assets")] GitHubAsset[]? Assets,
+        [property: JsonPropertyName("body")] string? Body);
 
     private sealed record GitHubAsset(
         [property: JsonPropertyName("name")] string? Name,
