@@ -16,6 +16,10 @@ internal sealed class Preferences
     public bool AutoMonitor { get; set; }
     public bool NoiseSuppression { get; set; }
     public bool SpeechOnly { get; set; }
+    public bool CloseToTray { get; set; }
+    public bool RememberWindowSize { get; set; } = true;
+    public double? WindowWidth { get; set; }
+    public double? WindowHeight { get; set; }
 
     public static Preferences Load()
     {

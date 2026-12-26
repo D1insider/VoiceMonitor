@@ -139,4 +139,31 @@
   <data name="AudioDevice" xml:space="preserve">
     <value>Audio device</value>
   </data>
+  <data name="ApplicationSettings" xml:space="preserve">
+    <value>Application</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Start when I sign in to Windows</value>
+  </data>
+  <data name="WindowsStartupFailed" xml:space="preserve">
+    <value>Could not access the Windows startup setting.</value>
+  </data>
+  <data name="CloseToTray" xml:space="preserve">
+    <value>Close window to the system tray</value>
+  </data>
+  <data name="CloseToTrayHint" xml:space="preserve">
+    <value>Monitoring continues in the tray. Choose Exit from the tray icon menu to quit.</value>
+  </data>
+  <data name="RememberWindowSize" xml:space="preserve">
+    <value>Remember window size</value>
+  </data>
+  <data name="ResetWindowSize" xml:space="preserve">
+    <value>Reset window size</value>
+  </data>
+  <data name="OpenWindow" xml:space="preserve">
+    <value>Open Voice Monitor</value>
+  </data>
+  <data name="ExitApplication" xml:space="preserve">
+    <value>Exit</value>
+  </data>
 </root>

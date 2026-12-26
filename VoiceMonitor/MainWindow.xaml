@@ -345,6 +345,25 @@
                 <StackPanel x:Name="SettingsPage" Visibility="Collapsed">
                     <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                         <StackPanel>
+                            <TextBlock Text="{local:Translate ApplicationSettings}" Style="{StaticResource SectionTitle}"
+                                       Margin="0,0,0,15" />
+                            <CheckBox x:Name="StartWithWindowsCheck" Content="{local:Translate StartWithWindows}"
+                                      Click="ChangeWindowsStartup" />
+                            <TextBlock x:Name="StartupError" Text="{local:Translate WindowsStartupFailed}"
+                                       Style="{StaticResource Secondary}" Foreground="#FFAAAE"
+                                       Margin="54,4,0,0" Visibility="Collapsed" />
+                            <CheckBox x:Name="CloseToTrayCheck" Content="{local:Translate CloseToTray}"
+                                      Click="ChangeCloseToTray" Margin="0,12,0,0" />
+                            <TextBlock Text="{local:Translate CloseToTrayHint}" Style="{StaticResource Secondary}"
+                                       Margin="54,4,0,0" />
+                            <CheckBox x:Name="RememberWindowSizeCheck" Content="{local:Translate RememberWindowSize}"
+                                      Click="ChangeRememberWindowSize" Margin="0,12,0,0" />
+                            <Button Content="{local:Translate ResetWindowSize}" Click="ResetWindowSize"
+                                    HorizontalAlignment="Left" Margin="54,8,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                        <StackPanel>
                             <TextBlock Text="{local:Translate Startup}" Style="{StaticResource SectionTitle}" Margin="0,0,0,15" />
                             <CheckBox x:Name="AutoMonitorCheck" Content="{local:Translate AutoMonitor}"
                                       Checked="SettingsChanged" Unchecked="SettingsChanged" />

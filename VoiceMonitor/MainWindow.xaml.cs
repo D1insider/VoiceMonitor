@@ -32,6 +32,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        ConfigureWindowSize();
         SourceInitialized += (_, _) =>
         {
             int enabled = 1;
@@ -55,6 +56,7 @@ public partial class MainWindow : Window
         NoiseSuppressionCheck.IsChecked = preferences.NoiseSuppression;
         SpeechOnlyCheck.IsChecked = preferences.SpeechOnly;
         BufferPicker.SelectedValue = preferences.BufferMs.ToString();
+        LoadApplicationSettings();
         RefreshDeviceList();
         initializing = false;
         levelTimer.Start();
@@ -319,9 +321,24 @@ public partial class MainWindow : Window
         if (e.Cancel)
             return;
 
+        if (preferences.CloseToTray && !exitRequested && Application.Current is not App { IsSessionEnding: true })
+        {
+            e.Cancel = true;
+            MoveToTray();
+            return;
+        }
+
         session?.Stop();
         levelTimer.Stop();
         SavePreferences();
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        trayIcon?.Dispose();
+        trayMenu?.Dispose();
+        trayImage?.Dispose();
+        base.OnClosed(e);
     }
 
     private static Brush BrushFrom(string color) => (Brush)new BrushConverter().ConvertFromString(color)!;

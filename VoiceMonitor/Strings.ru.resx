@@ -139,4 +139,31 @@
   <data name="AudioDevice" xml:space="preserve">
     <value>Аудиоустройство</value>
   </data>
+  <data name="ApplicationSettings" xml:space="preserve">
+    <value>Приложение</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Запускать при входе в Windows</value>
+  </data>
+  <data name="WindowsStartupFailed" xml:space="preserve">
+    <value>Не удалось получить доступ к настройке автозапуска Windows.</value>
+  </data>
+  <data name="CloseToTray" xml:space="preserve">
+    <value>Сворачивать в трей при закрытии окна</value>
+  </data>
+  <data name="CloseToTrayHint" xml:space="preserve">
+    <value>Прослушивание продолжится. Чтобы закрыть программу, выберите «Выход» в меню значка.</value>
+  </data>
+  <data name="RememberWindowSize" xml:space="preserve">
+    <value>Запоминать размер окна</value>
+  </data>
+  <data name="ResetWindowSize" xml:space="preserve">
+    <value>Сбросить размер окна</value>
+  </data>
+  <data name="OpenWindow" xml:space="preserve">
+    <value>Открыть Voice Monitor</value>
+  </data>
+  <data name="ExitApplication" xml:space="preserve">
+    <value>Выход</value>
+  </data>
 </root>
