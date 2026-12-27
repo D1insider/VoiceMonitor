@@ -55,24 +55,6 @@
   <data name="AutoMonitor" xml:space="preserve">
     <value>Включать прослушивание при открытии приложения</value>
   </data>
-  <data name="PlaybackBuffer" xml:space="preserve">
-    <value>Буфер воспроизведения</value>
-  </data>
-  <data name="PlaybackBufferHint" xml:space="preserve">
-    <value>Для самой быстрой реакции выберите минимальный буфер. Если звук прерывается, увеличьте его.</value>
-  </data>
-  <data name="MinimumBuffer" xml:space="preserve">
-    <value>Минимальный</value>
-  </data>
-  <data name="StandardBuffer" xml:space="preserve">
-    <value>Стандартный</value>
-  </data>
-  <data name="IncreasedBuffer" xml:space="preserve">
-    <value>Увеличенный</value>
-  </data>
-  <data name="BufferAppliesNextStart" xml:space="preserve">
-    <value>Значение применяется при следующем запуске прослушивания.</value>
-  </data>
   <data name="SettingsSavedAutomatically" xml:space="preserve">
     <value>Настройки сохраняются автоматически.</value>
   </data>

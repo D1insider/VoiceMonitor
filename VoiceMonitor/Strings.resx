@@ -55,24 +55,6 @@
   <data name="AutoMonitor" xml:space="preserve">
     <value>Start monitoring when the app opens</value>
   </data>
-  <data name="PlaybackBuffer" xml:space="preserve">
-    <value>Playback buffer</value>
-  </data>
-  <data name="PlaybackBufferHint" xml:space="preserve">
-    <value>For the lowest latency, choose the smallest buffer. Increase it if the audio breaks up.</value>
-  </data>
-  <data name="MinimumBuffer" xml:space="preserve">
-    <value>Minimum</value>
-  </data>
-  <data name="StandardBuffer" xml:space="preserve">
-    <value>Standard</value>
-  </data>
-  <data name="IncreasedBuffer" xml:space="preserve">
-    <value>Increased</value>
-  </data>
-  <data name="BufferAppliesNextStart" xml:space="preserve">
-    <value>Takes effect the next time you start monitoring.</value>
-  </data>
   <data name="SettingsSavedAutomatically" xml:space="preserve">
     <value>Settings are saved automatically.</value>
   </data>

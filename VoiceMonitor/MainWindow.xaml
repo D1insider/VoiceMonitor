@@ -389,21 +389,6 @@
                                       Checked="SettingsChanged" Unchecked="SettingsChanged" />
                         </StackPanel>
                     </Border>
-                    <Border Style="{StaticResource Card}">
-                        <StackPanel>
-                            <TextBlock Text="{local:Translate PlaybackBuffer}" Style="{StaticResource SectionTitle}" Margin="0,0,0,6" />
-                            <TextBlock Text="{local:Translate PlaybackBufferHint}"
-                                       Style="{StaticResource Secondary}" Margin="0,0,0,12" />
-                            <ComboBox x:Name="BufferPicker" AutomationProperties.Name="{local:Translate PlaybackBuffer}"
-                                      SelectedValuePath="Tag" SelectionChanged="SettingsChanged">
-                                <ComboBoxItem Tag="12" Content="{local:Translate MinimumBuffer}" />
-                                <ComboBoxItem Tag="20" Content="{local:Translate StandardBuffer}" />
-                                <ComboBoxItem Tag="45" Content="{local:Translate IncreasedBuffer}" />
-                            </ComboBox>
-                            <TextBlock x:Name="BufferHint" Style="{StaticResource Secondary}" Margin="0,9,0,0"
-                                       Text="{local:Translate BufferAppliesNextStart}" />
-                        </StackPanel>
-                    </Border>
                     <TextBlock x:Name="SaveStatus" Text="{local:Translate SettingsSavedAutomatically}"
                                Style="{StaticResource Secondary}" Margin="5,13,5,0" />
                 </StackPanel>

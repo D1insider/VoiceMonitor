@@ -4,17 +4,18 @@ namespace VoiceMonitor;
 
 internal sealed class MonitorSession : IDisposable
 {
+    private const int PlaybackBufferMs = 12;
     private readonly TaskCompletionSource ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private readonly ManualResetEvent stop = new(false);
     private float gain;
     private float peak;
     private bool speechOnly;
 
-    public MonitorSession(string inputId, string outputId, int bufferMs, float gain, bool speechOnly)
+    public MonitorSession(string inputId, string outputId, float gain, bool speechOnly)
     {
         this.gain = gain;
         this.speechOnly = speechOnly;
-        Completion = Task.Factory.StartNew(() => Run(inputId, outputId, bufferMs),
+        Completion = Task.Factory.StartNew(() => Run(inputId, outputId),
             CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
     }
 
@@ -26,7 +27,7 @@ internal sealed class MonitorSession : IDisposable
     public void Stop() => stop.Set();
     public void Dispose() => stop.Dispose();
 
-    private void Run(string inputId, string outputId, int bufferMs)
+    private void Run(string inputId, string outputId)
     {
         using AutoResetEvent captured = new(false);
         using AutoResetEvent rendered = new(false);
@@ -55,11 +56,10 @@ internal sealed class MonitorSession : IDisposable
 
             render.GetBufferSize(out uint capacity);
             render.GetDevicePeriod(out long period, out _);
-            bool lowLatency = bufferMs == 12;
-            int minimumFrames = (int)Math.Ceiling(period * 48000 / 10_000_000.0) + (lowLatency ? 48 : 240);
-            int target = Math.Min((int)capacity, Math.Max(bufferMs * 48, minimumFrames));
-            int reserve = lowLatency ? 96 : 480;
-            int burstAllowance = lowLatency ? 480 : 1440;
+            int minimumFrames = (int)Math.Ceiling(period * 48000 / 10_000_000.0) + 48;
+            int target = Math.Min((int)capacity, Math.Max(PlaybackBufferMs * 48, minimumFrames));
+            const int reserve = 96;
+            const int burstAllowance = 480;
             SampleBuffer samples = new(Math.Max(4800, target * 2));
             SpeechGate speechGate = new();
             bool gateEnabled = false;

@@ -57,7 +57,6 @@ public partial class MainWindow : Window
         VolumeSlider.Value = preferences.Volume;
         AutoMonitorCheck.IsChecked = preferences.AutoMonitor;
         SpeechOnlyCheck.IsChecked = preferences.SpeechOnly;
-        BufferPicker.SelectedValue = preferences.BufferMs.ToString();
         LoadApplicationSettings();
         RefreshDeviceList();
         initializing = false;
@@ -176,8 +175,6 @@ public partial class MainWindow : Window
             return;
 
         preferences.AutoMonitor = AutoMonitorCheck.IsChecked == true;
-        if (int.TryParse(BufferPicker.SelectedValue as string, out int bufferMs))
-            preferences.BufferMs = bufferMs;
         ScheduleSave();
     }
 
@@ -224,7 +221,7 @@ public partial class MainWindow : Window
         InputPicker.IsEnabled = OutputPicker.IsEnabled = RefreshButton.IsEnabled = false;
         SetStatus(Get("ConnectingDevices"), "", IdleBrush);
 
-        var active = new MonitorSession(preferences.InputId, preferences.OutputId, preferences.BufferMs,
+        var active = new MonitorSession(preferences.InputId, preferences.OutputId,
             (float)VolumeSlider.Value / 100f, preferences.SpeechOnly);
         session = active;
         try
