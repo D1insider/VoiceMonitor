@@ -142,6 +142,24 @@
   <data name="ExitApplication" xml:space="preserve">
     <value>Exit</value>
   </data>
+  <data name="AppTheme" xml:space="preserve">
+    <value>App theme</value>
+  </data>
+  <data name="ThemeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="ThemeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="ThemeOcean" xml:space="preserve">
+    <value>Ocean</value>
+  </data>
+  <data name="ThemeForest" xml:space="preserve">
+    <value>Forest</value>
+  </data>
+  <data name="ThemePlum" xml:space="preserve">
+    <value>Plum</value>
+  </data>
   <data name="InterfaceLanguage" xml:space="preserve">
     <value>Interface language</value>
   </data>

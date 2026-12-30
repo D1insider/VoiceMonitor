@@ -3,8 +3,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Interop;
-using System.Windows.Media;
+using System.Windows.Shapes;
 using System.Windows.Threading;
 using static VoiceMonitor.TranslateExtension;
 
@@ -12,14 +11,6 @@ namespace VoiceMonitor;
 
 public partial class MainWindow : Window
 {
-    private static readonly Brush IdleBrush = BrushFrom("#8793AC");
-    private static readonly Brush ActiveBrush = BrushFrom("#78DFC4");
-    private static readonly Brush ErrorBrush = BrushFrom("#FFAAAE");
-    private static readonly Brush StartBrush = BrushFrom("#AA9AFF");
-    private static readonly Brush StopBrush = BrushFrom("#2B3344");
-    private static readonly Brush StartText = BrushFrom("#17122C");
-    private static readonly Brush StopText = BrushFrom("#F3F5F9");
-
     private readonly Preferences preferences;
     private readonly DispatcherTimer levelTimer = new() { Interval = TimeSpan.FromMilliseconds(35) };
     private readonly DispatcherTimer saveTimer = new() { Interval = TimeSpan.FromMilliseconds(350) };
@@ -35,12 +26,9 @@ public partial class MainWindow : Window
     {
         this.preferences = preferences;
         InitializeComponent();
+        ApplyTheme();
         ConfigureWindowSize();
-        SourceInitialized += (_, _) =>
-        {
-            int enabled = 1;
-            DwmSetWindowAttribute(new WindowInteropHelper(this).Handle, 20, ref enabled, sizeof(int));
-        };
+        SourceInitialized += (_, _) => ApplyTitleBarTheme();
         levelTimer.Tick += (_, _) =>
         {
             float peak = session?.Peak ?? 0;
@@ -91,7 +79,7 @@ public partial class MainWindow : Window
         catch (Exception ex) when (ex is COMException or InvalidCastException)
         {
             devicesReady = false;
-            SetStatus(Get("DeviceEnumerationFailed"), AudioError(ex), ErrorBrush);
+            SetStatus(Get("DeviceEnumerationFailed"), AudioError(ex), "StatusError");
         }
         finally
         {
@@ -146,11 +134,11 @@ public partial class MainWindow : Window
         if (!devicesReady || !CanStart)
         {
             SetStatus(Get("CheckAudioDevices"), Get("ConnectAudioDevices"),
-                ErrorBrush);
+                "StatusError");
         }
         else
         {
-            SetStatus(Get("MonitoringOff"), Get("HeadphonesHint"), IdleBrush);
+            SetStatus(Get("MonitoringOff"), Get("HeadphonesHint"), "StatusIdle");
         }
     }
 
@@ -206,7 +194,7 @@ public partial class MainWindow : Window
         if (session is { } active)
         {
             MonitorButton.IsEnabled = false;
-            SetStatus(Get("Stopping"), "", IdleBrush);
+            SetStatus(Get("Stopping"), "", "StatusIdle");
             active.Stop();
         }
         else if (CanStart)
@@ -219,7 +207,7 @@ public partial class MainWindow : Window
     {
         MonitorButton.IsEnabled = false;
         InputPicker.IsEnabled = OutputPicker.IsEnabled = RefreshButton.IsEnabled = false;
-        SetStatus(Get("ConnectingDevices"), "", IdleBrush);
+        SetStatus(Get("ConnectingDevices"), "", "StatusIdle");
 
         var active = new MonitorSession(preferences.InputId, preferences.OutputId,
             (float)VolumeSlider.Value / 100f, preferences.SpeechOnly);
@@ -227,10 +215,9 @@ public partial class MainWindow : Window
         try
         {
             await active.Ready;
-            SetStatus(Get("MonitoringOn"), Get("MonitoringActiveHint"), ActiveBrush);
+            SetStatus(Get("MonitoringOn"), Get("MonitoringActiveHint"), "StatusActive");
             MonitorButton.Content = Get("StopMonitoring");
-            MonitorButton.Background = MonitorButton.BorderBrush = StopBrush;
-            MonitorButton.Foreground = StopText;
+            SetMonitorButtonColors("StopSurface", "Text");
             MonitorButton.IsEnabled = true;
             await active.Completion;
             UpdateIdleStatus();
@@ -240,7 +227,7 @@ public partial class MainWindow : Window
             // Ready can fail before the audio thread has released both endpoints.
             try { await active.Completion; }
             catch { }
-            SetStatus(Get("MonitoringStopped"), AudioError(ex), ErrorBrush);
+            SetStatus(Get("MonitoringStopped"), AudioError(ex), "StatusError");
         }
         finally
         {
@@ -250,17 +237,23 @@ public partial class MainWindow : Window
             InputLevel.Value = 0;
             InputPicker.IsEnabled = OutputPicker.IsEnabled = RefreshButton.IsEnabled = true;
             MonitorButton.Content = Get("StartMonitoring");
-            MonitorButton.Background = MonitorButton.BorderBrush = StartBrush;
-            MonitorButton.Foreground = StartText;
+            SetMonitorButtonColors("Accent", "AccentText");
             MonitorButton.IsEnabled = CanStart;
         }
     }
 
-    private void SetStatus(string title, string detail, Brush brush)
+    private void SetMonitorButtonColors(string surface, string text)
+    {
+        MonitorButton.SetResourceReference(BackgroundProperty, surface);
+        MonitorButton.SetResourceReference(BorderBrushProperty, surface);
+        MonitorButton.SetResourceReference(ForegroundProperty, text);
+    }
+
+    private void SetStatus(string title, string detail, string brushKey)
     {
         StatusTitle.Text = title;
         StatusDetail.Text = detail;
-        StatusDot.Fill = brush;
+        StatusDot.SetResourceReference(Shape.FillProperty, brushKey);
     }
 
     private static string AudioError(Exception error) => unchecked((uint)error.HResult) switch
@@ -296,12 +289,12 @@ public partial class MainWindow : Window
             preferences.Save();
             settingsDirty = false;
             SaveStatus.Text = Get("SettingsSavedAutomatically");
-            SaveStatus.Foreground = (Brush)FindResource("Muted");
+            SaveStatus.ClearValue(ForegroundProperty);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             SaveStatus.Text = Get("SettingsSaveFailed");
-            SaveStatus.Foreground = ErrorBrush;
+            SaveStatus.SetResourceReference(ForegroundProperty, "StatusError");
         }
     }
 
@@ -339,8 +332,6 @@ public partial class MainWindow : Window
         trayImage?.Dispose();
         base.OnClosed(e);
     }
-
-    private static Brush BrushFrom(string color) => (Brush)new BrushConverter().ConvertFromString(color)!;
 
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);

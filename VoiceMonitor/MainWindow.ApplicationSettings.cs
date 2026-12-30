@@ -43,6 +43,7 @@ public partial class MainWindow
 
     private void LoadApplicationSettings()
     {
+        ThemePicker.SelectedValue = preferences.Theme;
         LanguagePicker.SelectedValue = preferences.Language;
         CloseToTrayCheck.IsChecked = preferences.CloseToTray;
         RememberWindowSizeCheck.IsChecked = preferences.RememberWindowSize;

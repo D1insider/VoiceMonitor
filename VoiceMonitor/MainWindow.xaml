@@ -3,17 +3,12 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:VoiceMonitor"
         Title="Voice Monitor" Width="792" Height="735" MinWidth="600" MinHeight="620"
-        WindowStartupLocation="CenterScreen" Background="#101319" Foreground="#F3F5F9"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource WindowBackground}" Foreground="{DynamicResource Text}"
         FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
     <Window.Resources>
-        <SolidColorBrush x:Key="Muted" Color="#AEB8CB" />
-        <SolidColorBrush x:Key="Accent" Color="#AA9AFF" />
-        <SolidColorBrush x:Key="CardBrush" Color="#191E28" />
-        <SolidColorBrush x:Key="Line" Color="#343D4E" />
-
         <Style x:Key="Card" TargetType="Border">
-            <Setter Property="Background" Value="{StaticResource CardBrush}" />
-            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="16" />
             <Setter Property="Padding" Value="20" />
@@ -23,14 +18,14 @@
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
         <Style x:Key="Secondary" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource Muted}" />
+            <Setter Property="Foreground" Value="{DynamicResource Muted}" />
             <Setter Property="FontSize" Value="13" />
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
         <Style TargetType="Button">
-            <Setter Property="Background" Value="#232A37" />
-            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
-            <Setter Property="Foreground" Value="#F3F5F9" />
+            <Setter Property="Background" Value="{DynamicResource ButtonSurface}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+            <Setter Property="Foreground" Value="{DynamicResource Text}" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Height" Value="38" />
             <Setter Property="Padding" Value="13,0" />
@@ -46,10 +41,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Chrome" Property="BorderBrush" Value="#9B8AF9" />
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource Accent}" />
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Chrome" Property="BorderBrush" Value="White" />
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource Text}" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="Chrome" Property="Opacity" Value="0.82" />
@@ -64,7 +59,7 @@
         </Style>
         <Style TargetType="ComboBoxItem">
             <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Foreground" Value="#F3F5F9" />
+            <Setter Property="Foreground" Value="{DynamicResource Text}" />
             <Setter Property="Padding" Value="10,8" />
             <Setter Property="Template">
                 <Setter.Value>
@@ -74,10 +69,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Option" Property="Background" Value="#393356" />
+                                <Setter TargetName="Option" Property="Background" Value="{DynamicResource SelectionSurface}" />
                             </Trigger>
                             <Trigger Property="IsHighlighted" Value="True">
-                                <Setter TargetName="Option" Property="Background" Value="#404961" />
+                                <Setter TargetName="Option" Property="Background" Value="{DynamicResource HoverSurface}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -86,9 +81,9 @@
         </Style>
         <Style TargetType="ComboBox">
             <Setter Property="Height" Value="42" />
-            <Setter Property="Foreground" Value="#F3F5F9" />
-            <Setter Property="Background" Value="#121720" />
-            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="Foreground" Value="{DynamicResource Text}" />
+            <Setter Property="Background" Value="{DynamicResource InputSurface}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
             <Setter Property="MaxDropDownHeight" Value="275" />
             <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
             <Setter Property="Template">
@@ -102,7 +97,7 @@
                                         <Border Background="{Binding Background, RelativeSource={RelativeSource AncestorType=ComboBox}}"
                                                 BorderBrush="{Binding BorderBrush, RelativeSource={RelativeSource AncestorType=ComboBox}}"
                                                 BorderThickness="1" CornerRadius="8">
-                                            <Path Data="M 0 0 L 4.5 4.5 L 9 0" Stroke="#AEB8CB" StrokeThickness="1.5"
+                                            <Path Data="M 0 0 L 4.5 4.5 L 9 0" Stroke="{DynamicResource Muted}" StrokeThickness="1.5"
                                                   HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,15,0" />
                                         </Border>
                                     </ControlTemplate>
@@ -113,7 +108,7 @@
                                               ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" />
                             <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Margin="0,3,0,0"
                                    Focusable="False" IsOpen="{TemplateBinding IsDropDownOpen}" PopupAnimation="Fade">
-                                <Border Background="#1E2532" BorderBrush="{StaticResource Line}" BorderThickness="1"
+                                <Border Background="{DynamicResource PopupSurface}" BorderBrush="{DynamicResource Line}" BorderThickness="1"
                                         CornerRadius="8" MinWidth="{TemplateBinding ActualWidth}"
                                         MaxWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                         Padding="0,4">
@@ -123,10 +118,10 @@
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="BorderBrush" Value="#766BB5" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
                             </Trigger>
                             <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                                <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.6" />
@@ -146,14 +141,14 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Slider">
                         <Grid>
-                            <Border Height="6" Background="#343C4E" CornerRadius="3" />
+                            <Border Height="6" Background="{DynamicResource Track}" CornerRadius="3" />
                             <Track x:Name="PART_Track">
                                 <Track.DecreaseRepeatButton>
                                     <RepeatButton Command="Slider.DecreaseLarge">
                                         <RepeatButton.Template>
                                             <ControlTemplate TargetType="RepeatButton">
                                                 <Border Background="Transparent">
-                                                    <Border Height="6" Background="{StaticResource Accent}" CornerRadius="3" />
+                                                    <Border Height="6" Background="{DynamicResource Accent}" CornerRadius="3" />
                                                 </Border>
                                             </ControlTemplate>
                                         </RepeatButton.Template>
@@ -172,7 +167,7 @@
                                     <Thumb Width="18" Height="18" Cursor="Hand">
                                         <Thumb.Template>
                                             <ControlTemplate TargetType="Thumb">
-                                                <Ellipse Fill="#DCD4FF" Stroke="#101319" StrokeThickness="2" />
+                                                <Ellipse Fill="{DynamicResource SliderThumb}" Stroke="{DynamicResource WindowBackground}" StrokeThickness="2" />
                                             </ControlTemplate>
                                         </Thumb.Template>
                                     </Thumb>
@@ -184,7 +179,7 @@
             </Setter>
         </Style>
         <Style TargetType="CheckBox">
-            <Setter Property="Foreground" Value="#F3F5F9" />
+            <Setter Property="Foreground" Value="{DynamicResource Text}" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="FontSize" Value="15" />
             <Setter Property="Template">
@@ -192,20 +187,20 @@
                     <ControlTemplate TargetType="CheckBox">
                         <StackPanel Orientation="Horizontal" Background="Transparent">
                             <Border x:Name="Pill" Width="42" Height="24" CornerRadius="12"
-                                    Background="#333D50" BorderBrush="#63708A" BorderThickness="1">
-                                <Ellipse x:Name="Knob" Width="16" Height="16" Fill="#E8ECF5"
+                                    Background="{DynamicResource Track}" BorderBrush="{DynamicResource SwitchOutline}" BorderThickness="1">
+                                <Ellipse x:Name="Knob" Width="16" Height="16" Fill="{DynamicResource SwitchKnob}"
                                          HorizontalAlignment="Left" VerticalAlignment="Center" Margin="3,0" />
                             </Border>
                             <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" />
                         </StackPanel>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Pill" Property="Background" Value="{StaticResource Accent}" />
-                                <Setter TargetName="Knob" Property="Fill" Value="#1F173D" />
+                                <Setter TargetName="Pill" Property="Background" Value="{DynamicResource Accent}" />
+                                <Setter TargetName="Knob" Property="Fill" Value="{DynamicResource AccentText}" />
                                 <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Pill" Property="BorderBrush" Value="White" />
+                                <Setter TargetName="Pill" Property="BorderBrush" Value="{DynamicResource Text}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -214,8 +209,8 @@
         </Style>
         <Style TargetType="ProgressBar">
             <Setter Property="Height" Value="6" />
-            <Setter Property="Background" Value="#343C4E" />
-            <Setter Property="Foreground" Value="#78DFC4" />
+            <Setter Property="Background" Value="{DynamicResource Track}" />
+            <Setter Property="Foreground" Value="{DynamicResource StatusActive}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ProgressBar">
@@ -237,9 +232,9 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal">
-                <Border Width="45" Height="45" CornerRadius="13" Background="#292341" Margin="0,0,13,0">
+                <Border Width="45" Height="45" CornerRadius="13" Background="{DynamicResource AccentSurface}" Margin="0,0,13,0">
                     <Path Data="M1 12 L4 12 L7 6 L10 18 L14 3 L18 21 L22 8 L25 12 L29 12"
-                          Stroke="{StaticResource Accent}" StrokeThickness="2" StrokeLineJoin="Round"
+                          Stroke="{DynamicResource Accent}" StrokeThickness="2" StrokeLineJoin="Round"
                           StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                           HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
@@ -253,7 +248,7 @@
         </Grid>
 
         <Border x:Name="UpdateBanner" DockPanel.Dock="Top" Style="{StaticResource Card}"
-                Padding="14,10" Margin="0,0,0,12" BorderBrush="{StaticResource Accent}" Visibility="Collapsed">
+                Padding="14,10" Margin="0,0,0,12" BorderBrush="{DynamicResource Accent}" Visibility="Collapsed">
             <StackPanel>
                 <DockPanel>
                     <Button x:Name="UpdateButton" DockPanel.Dock="Right" Content="{local:Translate InstallUpdate}"
@@ -277,15 +272,15 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel Margin="0,0,14,0" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
-                        <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#8793AC" Margin="0,0,9,0" />
+                        <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{DynamicResource StatusIdle}" Margin="0,0,9,0" />
                         <TextBlock x:Name="StatusTitle" Text="{local:Translate MonitoringOff}" FontWeight="SemiBold" />
                     </StackPanel>
                     <TextBlock x:Name="StatusDetail" Margin="17,3,0,0" Text="{local:Translate HeadphonesHint}"
                                Style="{StaticResource Secondary}" />
                 </StackPanel>
                 <Button x:Name="MonitorButton" Grid.Column="1" Content="{local:Translate StartMonitoring}" Height="43" MinWidth="195"
-                        Background="{StaticResource Accent}" BorderBrush="{StaticResource Accent}"
-                        Foreground="#17122C" Click="ToggleMonitor" />
+                        Background="{DynamicResource Accent}" BorderBrush="{DynamicResource Accent}"
+                        Foreground="{DynamicResource AccentText}" Click="ToggleMonitor" />
             </Grid>
         </Border>
 
@@ -320,8 +315,8 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="{local:Translate MonitoringVolume}" Style="{StaticResource SectionTitle}"
                                            VerticalAlignment="Center" />
-                                <Border Grid.Column="1" Background="#2A2441" CornerRadius="7" Padding="9,4" MinWidth="58">
-                                    <TextBlock x:Name="VolumeValue" Foreground="#D9CFFF" FontWeight="SemiBold"
+                                <Border Grid.Column="1" Background="{DynamicResource AccentSurface}" CornerRadius="7" Padding="9,4" MinWidth="58">
+                                    <TextBlock x:Name="VolumeValue" Foreground="{DynamicResource Accent}" FontWeight="SemiBold"
                                                HorizontalAlignment="Center" Text="50%" />
                                 </Border>
                             </Grid>
@@ -332,11 +327,11 @@
                                 <TextBlock Text="0%" Style="{StaticResource Secondary}" />
                                 <TextBlock Text="100%" Style="{StaticResource Secondary}" HorizontalAlignment="Right" />
                             </Grid>
-                            <Border Height="1" Background="{StaticResource Line}" Margin="0,0,0,12" />
+                            <Border Height="1" Background="{DynamicResource Line}" Margin="0,0,0,12" />
                             <TextBlock Text="{local:Translate MicrophoneLevel}" Style="{StaticResource Secondary}" Margin="0,0,0,8" />
                             <ProgressBar x:Name="InputLevel" AutomationProperties.Name="{local:Translate MicrophoneLevel}"
                                          Maximum="1" />
-                            <Border Height="1" Background="{StaticResource Line}" Margin="0,14,0,12" />
+                            <Border Height="1" Background="{DynamicResource Line}" Margin="0,14,0,12" />
                             <CheckBox x:Name="SpeechOnlyCheck" Content="{local:Translate SpeechOnly}"
                                       Checked="SpeechOnlyChanged" Unchecked="SpeechOnlyChanged" />
                             <TextBlock Text="{local:Translate SpeechOnlyHint}"
@@ -353,7 +348,7 @@
                             <CheckBox x:Name="StartWithWindowsCheck" Content="{local:Translate StartWithWindows}"
                                       Click="ChangeWindowsStartup" />
                             <TextBlock x:Name="StartupError" Text="{local:Translate WindowsStartupFailed}"
-                                       Style="{StaticResource Secondary}" Foreground="#FFAAAE"
+                                       Style="{StaticResource Secondary}" Foreground="{DynamicResource StatusError}"
                                        Margin="54,4,0,0" Visibility="Collapsed" />
                             <CheckBox x:Name="CloseToTrayCheck" Content="{local:Translate CloseToTray}"
                                       Click="ChangeCloseToTray" Margin="0,12,0,0" />
@@ -363,6 +358,15 @@
                                       Click="ChangeRememberWindowSize" Margin="0,12,0,0" />
                             <Button Content="{local:Translate ResetWindowSize}" Click="ResetWindowSize"
                                     HorizontalAlignment="Left" Margin="54,8,0,0" />
+                            <TextBlock Text="{local:Translate AppTheme}" FontWeight="SemiBold" Margin="0,16,0,6" />
+                            <ComboBox x:Name="ThemePicker" AutomationProperties.Name="{local:Translate AppTheme}"
+                                      SelectedValuePath="Tag" SelectionChanged="ChangeTheme">
+                                <ComboBoxItem Tag="dark" Content="{local:Translate ThemeDark}" />
+                                <ComboBoxItem Tag="light" Content="{local:Translate ThemeLight}" />
+                                <ComboBoxItem Tag="ocean" Content="{local:Translate ThemeOcean}" />
+                                <ComboBoxItem Tag="forest" Content="{local:Translate ThemeForest}" />
+                                <ComboBoxItem Tag="plum" Content="{local:Translate ThemePlum}" />
+                            </ComboBox>
                             <TextBlock Text="{local:Translate InterfaceLanguage}" FontWeight="SemiBold" Margin="0,16,0,6" />
                             <ComboBox x:Name="LanguagePicker" AutomationProperties.Name="{local:Translate InterfaceLanguage}"
                                       SelectedValuePath="Tag" SelectionChanged="ChangeLanguage">

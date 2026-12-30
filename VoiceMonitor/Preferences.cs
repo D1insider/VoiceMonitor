@@ -14,6 +14,7 @@ internal sealed class Preferences
     public int Volume { get; set; } = 50;
     public bool AutoMonitor { get; set; }
     public bool SpeechOnly { get; set; }
+    public string Theme { get; set; } = "dark";
     public string Language { get; set; } = "auto";
     public bool CloseToTray { get; set; }
     public bool RememberWindowSize { get; set; } = true;
@@ -31,6 +32,8 @@ internal sealed class Preferences
                 preferences.OutputId ??= "";
                 if (preferences.Language is not ("ru" or "en"))
                     preferences.Language = "auto";
+                if (preferences.Theme is not ("dark" or "light" or "ocean" or "forest" or "plum"))
+                    preferences.Theme = "dark";
                 preferences.Volume = Math.Clamp(preferences.Volume, 0, 100);
                 return preferences;
             }
